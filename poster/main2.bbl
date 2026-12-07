@@ -1,0 +1,68 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nty/global//global/global/global}
+    \entry{Pifer:2020jse}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=2d267f43ec2eb08b620dd454ab6a79cb}{%
+           family={Pifer},
+           familyi={P\bibinitperiod},
+           given={N.\bibnamedelimi D.},
+           giveni={N\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=63754d24815185f9d32f5bfcc059274c}{%
+           family={McLeod},
+           familyi={M\bibinitperiod},
+           given={C.\bibnamedelimi M.},
+           giveni={C\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=4682aa45dc487ad6474dc79bb580ced4}{%
+           family={Travis},
+           familyi={T\bibinitperiod},
+           given={W.\bibnamedelimi J.},
+           giveni={W\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=c948ad2919897dfc5015ba14a22f75c9}{%
+           family={Castleberry},
+           familyi={C\bibinitperiod},
+           given={C.\bibnamedelimi R.},
+           giveni={C\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+      }
+      \strng{namehash}{acd7abb0a35dd5c40c4d2097ea26e6db}
+      \strng{fullhash}{578fd80e2307cabbdbde962f9819de7a}
+      \strng{fullhashraw}{578fd80e2307cabbdbde962f9819de7a}
+      \strng{bibnamehash}{acd7abb0a35dd5c40c4d2097ea26e6db}
+      \strng{authorbibnamehash}{acd7abb0a35dd5c40c4d2097ea26e6db}
+      \strng{authornamehash}{acd7abb0a35dd5c40c4d2097ea26e6db}
+      \strng{authorfullhash}{578fd80e2307cabbdbde962f9819de7a}
+      \strng{authorfullhashraw}{578fd80e2307cabbdbde962f9819de7a}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Sports Economics}
+      \field{number}{7}
+      \field{title}{Who Should Sign a Professional Baseball Contract? Quantifying the Financial Opportunity Costs of Major League Draftees}
+      \field{volume}{21}
+      \field{year}{2020}
+      \field{pages}{746\bibrangedash 780}
+      \range{pages}{35}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+
