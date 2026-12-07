@@ -56,50 +56,50 @@
          
     }
     \block{Motivation and Data}{
-         \lipsum[2]
+        We pulled about 10 years of daily closing prices with the \texttt{yfinance} Python package, caching the data locally to avoid repeated requests and rate limits.
+        We randomly picked stocks that have been publicly traded for at least 10 years and split them into 500 training and 50 test tickers (\texttt{trainTickers.txt}, \texttt{testTickers.txt}), so every model is evaluated on stocks it never saw during training.
+        Each split is stored as a dictionary that maps a ticker to its array of closing prices:
 
-    \begin{multicols}{2}
-        \begin{center}
-        \vspace{1em}
-        \begin{tikzfigure}
-            \includegraphics[width=.75\linewidth]{Picture1}
-        \end{tikzfigure}
-        \vspace{1em}
-            
-        \end{center}
+        \vspace{0.5em}
+        \texttt{\{"AAPL": np.array([...]), "MSFT": np.array([...]), ...\}}
+        \vspace{0.5em}
 
-        To the left here is an example image; maybe one used to illustrate the motivation of the project. Below, you might describe the data and give a couple basic EDA plots, or begin describing methodology.
-    \end{multicols}
+        We made sure to sample a wide variety of stocks so our models do not just learn one kind of company.
+        The tickers range from near-total losses to gains of over 3{,}000\%, and about 16\% of them lost value in both splits (Fig.~1, left).
+        Both splits also cover all 11 market sectors (Fig.~1, right), from consumer cyclical to utilities and energy.
+        With only 50 test tickers each one counts for 2\%, so small differences between the splits, such as more healthcare in test, are expected.
 
-        \vspace{.5em}
-        \lipsum[3]
-
-         \begin{multicols}{2}
-        \vspace{1em}
-        \begin{tikzfigure}[Most players retire without reaching MLB.]
-            \includegraphics[width=0.75\linewidth]{descplot2}
+        \begin{tikzfigure}[Total 10-year return per ticker (left) and share of tickers by sector (right).]
+            \resizebox{\linewidth}{!}{%
+                \includegraphics[height=5cm]{../data_visualization/figures/return_histogram.png}%
+                \hspace{2mm}%
+                \includegraphics[height=5cm]{../data_visualization/figures/sector_bars.png}%
+            }
         \end{tikzfigure}
 
-        \hide{This is the best thing I can think of to get it so that my plots are kitty corner from each other, though it seems like there should really be a better way, I am running out of patience with latex. At the very least, this seems to be working so that I can make the poster seem to be a little bit better organized, though I regret the ample amount of whitespace.}
-
-        \begin{tikzfigure}[Positions and types of drafted players.]
-            \includegraphics[width=0.75\linewidth]{descplot3}
-        \end{tikzfigure}
-             
-         \end{multicols}
-         
     }
 
     \column{0.36}
     \block{Methodology}{
-        \lipsum[4]
-        \begin{equation*}
-           p(\theta|y) \propto p(y|\theta)p(\theta) 
-        \end{equation*}
-        \begin{center}
-        Eq. 1: A famous equation
-        \end{center}
-        \lipsum[11]
+        To create predictions, we implemented three models.
+
+        \begin{itemize}[leftmargin=*, itemsep=0.4em]
+            \item \textbf{Time series model:} least squares in NumPy, $w = (X^TX)^{-1}X^Ty$
+            \begin{itemize}[itemsep=0.1em]
+                \item \textit{Input:} last 100 daily returns of the stock and of the market
+                \item \textit{Output:} whether the stock closes higher the next day
+            \end{itemize}
+            \item \textbf{MLP:} hidden layers and backpropagation in PyTorch
+            \begin{itemize}[itemsep=0.1em]
+                \item \textit{Input:} about 490 standardized weekly log returns per stock
+                \item \textit{Output:} whether the final 60-day return beats -5\%
+            \end{itemize}
+            \item \textbf{Bayesian model:} Metropolis sampler in NumPy
+            \begin{itemize}[itemsep=0.1em]
+                \item \textit{Input:} 20-day and 1-year return, 1-year volatility, market 20-day return
+                \item \textit{Output:} probability the stock is higher in 20 trading days
+            \end{itemize}
+        \end{itemize}
     }
     
     \block{Results}{
